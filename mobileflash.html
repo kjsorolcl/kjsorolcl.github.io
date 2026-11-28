@@ -101,8 +101,11 @@
   let qualityMap = { "0": "low", "1": "medium", "2": "high" };
   let qualityValue = qualityMap[qualityParam] || null;
   var scriptUrl;
-
-  if (isNewLib) {
+  var ruffleVersion = getParam("version");
+  
+  if (ruffleVersion) {
+    scriptUrl = `https://unpkg.com/@ruffle-rs/ruffle@${encodeURIComponent(ruffleVersion)}/ruffle.js`;
+  } else if (isNewLib) {
     scriptUrl = "https://unpkg.com/@ruffle-rs/ruffle";
   } else if (isAgoVer) {
     scriptUrl = "https://kjsorolcl.github.io/ruffle_nightly_2021_01_17_selfhosted/ruffle.js";
